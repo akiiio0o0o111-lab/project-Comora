@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акаунт — Комора</title>
+  <meta name="description" content="Реєстрація та вхід в акаунт Комори (локально у вашому браузері).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5d3a'/%3E%3Cpath d='M24 20h16M26 20v5M38 20v5M22 30h20v16a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V30Z' fill='none' stroke='%23f7f2e8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function(){try{var t=localStorage.getItem('komora:theme');if(t){t=JSON.parse(t);}else{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+</head>
+<body data-page="account">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-actions">
+        <button class="theme-btn" type="button" id="themeToggle" aria-label="Увімкнути темну тему" aria-pressed="false" title="Змінити тему">🌙</button>
+        <button class="help-btn" type="button" data-help>
+          <span class="help-q" aria-hidden="true">?</span>
+          <span>Потрібна допомога?</span>
+        </button>
+      </div>
+      <a class="account-link" id="accountLink" href="account.html" aria-label="Акаунт">Увійти</a>
+      <a class="brand" href="index.html" aria-label="Комора — на головну">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 3.5h8M9.5 3.5v2.3M14.5 3.5v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 8h10a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 16 20H8a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 13c1.8-1.2 3.2 1 5 0s2.6.4 3 .2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Комора</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap page-main">
+    <div class="narrow">
+      <a class="back-link" href="index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H6M11.5 6.5 6 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        На головну
+      </a>
+
+      <section class="panel account-panel">
+        <p class="eyebrow">Акаунт</p>
+        <h1>Ваш акаунт у Коморі</h1>
+        <p class="lead">Зареєструйтесь або увійдіть, щоб зберігати свої налаштування на цьому пристрої. Акаунт зберігається локально у вашому браузері.</p>
+
+        <div id="accountStatus" class="account-status" hidden></div>
+
+        <div class="account-forms" id="accountForms">
+          <form class="account-form" id="registerForm" novalidate>
+            <h2>Реєстрація</h2>
+            <label class="field-label" for="regName">Ім’я</label>
+            <input class="product-input" id="regName" type="text" autocomplete="name" maxlength="40" placeholder="Наприклад: Оля">
+
+            <label class="field-label" for="regEmail">Email</label>
+            <input class="product-input" id="regEmail" type="email" autocomplete="email" maxlength="80" placeholder="name@example.com">
+
+            <label class="field-label" for="regPassword">Пароль</label>
+            <input class="product-input" id="regPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Мінімум 6 символів">
+
+            <p class="form-error" id="regError" role="alert" hidden></p>
+            <div class="form-submit">
+              <button class="btn btn-primary btn-block" type="submit">Створити акаунт</button>
+            </div>
+          </form>
+
+          <form class="account-form" id="loginForm" novalidate>
+            <h2>Вхід</h2>
+            <label class="field-label" for="loginEmail">Email</label>
+            <input class="product-input" id="loginEmail" type="email" autocomplete="email" maxlength="80" placeholder="name@example.com">
+
+            <label class="field-label" for="loginPassword">Пароль</label>
+            <input class="product-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Ваш пароль">
+
+            <p class="form-error" id="loginError" role="alert" hidden></p>
+            <div class="form-submit">
+              <button class="btn btn-outline btn-block" type="submit">Увійти</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="account-logged" id="accountLogged" hidden>
+          <div class="account-card">
+            <p class="account-card-label">Ви увійшли як</p>
+            <p class="account-card-name" id="accountName"></p>
+            <p class="account-card-email" id="accountEmail"></p>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-outline btn-block" type="button" id="logoutBtn">Вийти з акаунта</button>
+          </div>
+        </div>
+
+        <p class="form-note">Це локальний акаунт: дані зберігаються лише в цьому браузері на цьому пристрої.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Комора — на головну">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 3.5h8M9.5 3.5v2.3M14.5 3.5v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 8h10a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 16 20H8a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>Комора</span>
+      </a>
+      <p>Готуйте з того, що є. Ціни орієнтовні, станом на грудень 2026.</p>
+    </div>
+  </footer>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <p class="eyebrow">Комора</p>
+      <h2 id="helpTitle">Як це працює?</h2>
+      <button class="dialog-close" type="button" data-close aria-label="Закрити">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="help-step">
+        <span aria-hidden="true">1</span>
+        <div>
+          <h3>Знайдіть рецепт</h3>
+          <p>Введіть продукти, які вже є на кухні, або оберіть рецепт із каталогу.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <span aria-hidden="true">2</span>
+        <div>
+          <h3>Створіть список</h3>
+          <p>Комора підкаже, що докупити, і покаже орієнтовну вартість для вашого регіону.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <span aria-hidden="true">3</span>
+        <div>
+          <h3>Локальний акаунт</h3>
+          <p>Реєстрація зберігається лише в цьому браузері — без сервера та без передачі даних.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=32"></script>
+</body>
+</html>

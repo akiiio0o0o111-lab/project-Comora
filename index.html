@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Комора — рецепти з того, що є</title>
+  <meta name="description" content="Комора допомагає приготувати смачне з продуктів, які вже є, або зібрати список покупок за рецептом із приблизними цінами у вашому регіоні.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5d3a'/%3E%3Cpath d='M24 20h16M26 20v5M38 20v5M22 30h20v16a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V30Z' fill='none' stroke='%23f7f2e8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function(){try{var t=localStorage.getItem('komora:theme');if(t){t=JSON.parse(t);}else{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+</head>
+<body data-page="home">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-actions">
+        <button class="theme-btn" type="button" id="themeToggle" aria-label="Увімкнути темну тему" aria-pressed="false" title="Змінити тему">🌙</button>
+        <button class="help-btn" type="button" data-help>
+        <span class="help-q" aria-hidden="true">?</span>
+        <span>Потрібна допомога?</span>
+      </button>
+      </div>
+      <a class="account-link" id="accountLink" href="account.html" aria-label="Акаунт">Увійти</a>
+      <a class="brand" href="index.html" aria-label="Комора — на головну">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 3.5h8M9.5 3.5v2.3M14.5 3.5v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 8h10a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 16 20H8a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 13c1.8-1.2 3.2 1 5 0s2.6.4 3 .2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Комора</span>
+      </a>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="wrap">
+      <p class="form-error">Для роботи Комори увімкніть JavaScript у браузері.</p>
+    </div>
+  </noscript>
+
+  <main class="wrap home-main">
+    <section class="hero-card">
+      <div class="hero-art">
+        <span class="hero-badge"><span></span>Домашня кухня без зайвих покупок</span>
+        <svg class="hero-svg" viewBox="0 0 560 560" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ілюстрація кухонної полиці з каструлею, овочами та банкою круп">
+          <defs>
+            <linearGradient id="potGrad" x1="204" y1="290" x2="400" y2="440" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3a7048"/>
+              <stop offset="1" stop-color="#23462c"/>
+            </linearGradient>
+            <linearGradient id="jarGrad" x1="430" y1="326" x2="510" y2="440" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fcf4e3"/>
+              <stop offset="1" stop-color="#ead5b2"/>
+            </linearGradient>
+            <linearGradient id="boardGrad" x1="40" y1="354" x2="220" y2="438" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#e2b583"/>
+              <stop offset="1" stop-color="#cf9b63"/>
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#7a5a32" flood-opacity="0.16"/>
+            </filter>
+          </defs>
+
+          <circle cx="452" cy="132" r="176" fill="#f7edda" opacity="0.6"/>
+          <circle cx="98" cy="468" r="152" fill="#eeddbf" opacity="0.5"/>
+          <circle cx="520" cy="390" r="72" fill="#e8d5b3" opacity="0.4"/>
+          <path d="M46 126c42-34 94-34 136 0" fill="none" stroke="#d6be97" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <path d="M402 76c28-22 65-22 93 0" fill="none" stroke="#d6be97" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+          <path d="M243 252c-16-26 14-38 2-68" stroke="#fff9ec" stroke-width="11" stroke-linecap="round" opacity="0.85"/>
+          <path d="M285 238c-16-28 16-42 2-74" stroke="#fff9ec" stroke-width="11" stroke-linecap="round" opacity="0.7"/>
+          <path d="M327 252c-14-24 14-36 2-62" stroke="#fff9ec" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+
+          <ellipse cx="300" cy="466" rx="214" ry="26" fill="#b08a5c" opacity="0.18"/>
+          <rect x="26" y="438" width="508" height="16" rx="8" fill="#c59d6e"/>
+          <rect x="26" y="452" width="508" height="10" rx="5" fill="#a97f52"/>
+          <rect x="26" y="438" width="508" height="5" rx="2.5" fill="#ddba8d" opacity="0.75"/>
+
+          <ellipse cx="302" cy="440" rx="118" ry="13" fill="#6b4c28" opacity="0.16"/>
+          <rect x="160" y="306" width="48" height="30" rx="15" fill="#23462c"/>
+          <rect x="394" y="306" width="48" height="30" rx="15" fill="#23462c"/>
+          <path d="M204 300h196v76c0 34-28 62-62 62h-72c-34 0-62-28-62-62v-76Z" fill="url(#potGrad)"/>
+          <ellipse cx="302" cy="307" rx="86" ry="14" fill="#193420" opacity="0.33"/>
+          <rect x="188" y="286" width="228" height="32" rx="16" fill="#3d724c"/>
+          <rect x="188" y="286" width="228" height="12" rx="6" fill="#4d855a"/>
+          <path d="M228 344c0-14 8-26 20-32v102c-12-6-20-18-20-32v-38Z" fill="#4c8459" opacity="0.5"/>
+          <path d="M256 380h92" stroke="#fff9ec" stroke-width="2" stroke-linecap="round" opacity="0.14"/>
+
+          <g filter="url(#softShadow)" transform="rotate(-7 132 402)">
+            <rect x="32" y="354" width="196" height="84" rx="20" fill="url(#boardGrad)"/>
+            <rect x="42" y="364" width="176" height="64" rx="14" fill="#edc493"/>
+            <circle cx="92" cy="388" r="23" fill="#cf5b45"/>
+            <circle cx="92" cy="388" r="12" fill="#eb8b71" opacity="0.65"/>
+            <path d="M89 371c-2-6 3-9 1-14" stroke="#4f7a4f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="139" cy="400" r="18" fill="#c74f3b"/>
+            <circle cx="139" cy="400" r="8" fill="#e47e63" opacity="0.6"/>
+            <path d="M160 380c14-10 30-4 34 8" stroke="#5d8a55" stroke-width="6" stroke-linecap="round"/>
+            <path d="M58 414c10-10 24-10 33 0" stroke="#6e9c63" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <g filter="url(#softShadow)">
+            <rect x="424" y="332" width="88" height="106" rx="17" fill="url(#jarGrad)"/>
+            <rect x="419" y="314" width="98" height="28" rx="13" fill="#b98a56"/>
+            <rect x="419" y="314" width="98" height="10" rx="5" fill="#d0a069"/>
+            <rect x="440" y="360" width="56" height="56" rx="9" fill="#fffbf1"/>
+            <path d="M452 374h32M452 387h24M452 400h28" stroke="#cdb58e" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="444" cy="424" r="3" fill="#c79a5c"/>
+            <circle cx="452" cy="429" r="2.5" fill="#b8864a"/>
+            <circle cx="493" cy="425" r="3" fill="#c79a5c"/>
+          </g>
+
+          <g opacity="0.9">
+            <path d="M502 34v66" stroke="#6b8f5e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M502 52c-14-2-20-12-20-22 12 0 19 8 20 22Z" fill="#7ba06b"/>
+            <path d="M502 68c14-2 20-12 20-22-12 0-19 8-20 22Z" fill="#8caf79"/>
+            <path d="M502 86c-13 0-19-8-21-18 11-1 19 6 21 18Z" fill="#7ba06b"/>
+          </g>
+
+          <circle cx="180" cy="88" r="5" fill="#c9ab7d" opacity="0.6"/>
+          <circle cx="212" cy="62" r="3" fill="#c9ab7d" opacity="0.5"/>
+          <circle cx="128" cy="196" r="4" fill="#c9ab7d" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <div class="hero-body">
+        <p class="eyebrow">Комора · рецепти та список покупок</p>
+        <h1>Що плануєте сьогодні?</h1>
+        <p class="lead">Є продукти під рукою — знайдемо, що з них приготувати. Є ідея страви — зберемо список покупок із приблизними цінами у вашому регіоні.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-block" href="products.html">
+            Підібрати за продуктами
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline btn-block" href="recipes.html">Обрати готовий рецепт</a>
+        </div>
+        <ul class="hero-points">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Без реєстрації
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Ціни для вашого регіону
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            63 перевірені рецепти
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="continue-card" id="continueCard" hidden aria-label="Продовжити"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Комора — на головну">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 3.5h8M9.5 3.5v2.3M14.5 3.5v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 8h10a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 16 20H8a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>Комора</span>
+      </a>
+      <p>Готуйте з того, що є. Ціни орієнтовні, станом на грудень 2026.</p>
+    </div>
+  </footer>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <p class="eyebrow">Комора</p>
+      <h2 id="helpTitle">Як це працює?</h2>
+      <button class="dialog-close" type="button" data-close aria-label="Закрити">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="help-step">
+        <span aria-hidden="true">1</span>
+        <div>
+          <h3>Підібрати рецепт</h3>
+          <p>Введіть продукти, які вже є на кухні. Ми покажемо рецепти, що з них виходять, і підкажемо, що докупити.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <span aria-hidden="true">2</span>
+        <div>
+          <h3>Обрати страву й регіон</h3>
+          <p>Оберіть рецепт, який хочеться приготувати, та свій регіон — від нього залежать орієнтовні ціни.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <span aria-hidden="true">3</span>
+        <div>
+          <h3>Отримати список</h3>
+          <p>Наприкінці ви побачите перелік продуктів із приблизною вартістю та загальну суму.</p>
+        </div>
+      </div>
+      <p class="dialog-note">Ціни орієнтовні (грудень 2026) і можуть відрізнятися у ваших магазинах.</p>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=32"></script>
+</body>
+</html>

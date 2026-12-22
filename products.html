@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ваші продукти — Комора</title>
+  <meta name="description" content="Введіть продукти, які вже є на кухні, і Комора знайде рецепти, які з них можна приготувати.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5d3a'/%3E%3Cpath d='M24 20h16M26 20v5M38 20v5M22 30h20v16a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V30Z' fill='none' stroke='%23f7f2e8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function(){try{var t=localStorage.getItem('komora:theme');if(t){t=JSON.parse(t);}else{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=26">
+</head>
+<body data-page="products">
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-actions">
+        <button class="theme-btn" type="button" id="themeToggle" aria-label="Увімкнути темну тему" aria-pressed="false" title="Змінити тему">🌙</button>
+        <button class="help-btn" type="button" data-help>
+        <span class="help-q" aria-hidden="true">?</span>
+        <span>Потрібна допомога?</span>
+      </button>
+      </div>
+      <a class="account-link" id="accountLink" href="account.html" aria-label="Акаунт">Увійти</a>
+      <a class="brand" href="index.html" aria-label="Комора — на головну">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 3.5h8M9.5 3.5v2.3M14.5 3.5v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 8h10a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 16 20H8a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 13c1.8-1.2 3.2 1 5 0s2.6.4 3 .2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Комора</span>
+      </a>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="wrap">
+      <p class="form-error">Для роботи Комори увімкніть JavaScript у браузері.</p>
+    </div>
+  </noscript>
+
+  <main class="wrap page-main">
+    <div class="narrow">
+      <a class="back-link" href="index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H6M11.5 6.5 6 12l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        На головну
+      </a>
+
+      <section class="panel">
+        <p class="eyebrow">Крок 1 · ваші продукти</p>
+        <h1>Введіть ваші продукти</h1>
+        <p class="lead">Додайте те, що вже є на кухні, — і ми знайдемо рецепти, які з цього вийдуть. Можна вказати до 8 продуктів.</p>
+
+        <form id="productsForm" novalidate>
+          <div class="product-rows" id="productRows"></div>
+
+          <div class="row-tools">
+            <button class="icon-btn" type="button" id="addProduct" aria-label="Додати продукт">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" type="button" id="editProducts" aria-label="Очистити всі поля" title="Очистити всі поля">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="hint">Enter — наступний продукт · обирайте з підказок</span>
+          </div>
+
+          <div class="popular">
+            <span class="popular-label">Популярне:</span>
+            <button class="chip chip-sm" type="button" data-suggest="яйця">яйця</button>
+            <button class="chip chip-sm" type="button" data-suggest="молоко">молоко</button>
+            <button class="chip chip-sm" type="button" data-suggest="картопля">картопля</button>
+            <button class="chip chip-sm" type="button" data-suggest="борошно">борошно</button>
+            <button class="chip chip-sm" type="button" data-suggest="курка">курка</button>
+            <button class="chip chip-sm" type="button" data-suggest="помідори">помідори</button>
+            <button class="chip chip-sm" type="button" data-suggest="сир">сир</button>
+            <button class="chip chip-sm" type="button" data-suggest="гречка">гречка</button>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden></p>
+
+          <div class="form-submit">
+            <button class="btn btn-primary btn-block" type="submit">
+              Пошук рецептів
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.6 15.6 3.9 3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="form-note">Усе працює у вашому браузері — без реєстрації та збереження даних на сервері.</p>
+        </form>
+
+        <datalist id="productSuggestions"></datalist>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Комора — на головну">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 3.5h8M9.5 3.5v2.3M14.5 3.5v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7 8h10a1.5 1.5 0 0 1 1.5 1.5v8A2.5 2.5 0 0 1 16 20H8a2.5 2.5 0 0 1-2.5-2.5v-8A1.5 1.5 0 0 1 7 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span>Комора</span>
+      </a>
+      <p>Готуйте з того, що є. Ціни орієнтовні, станом на грудень 2026.</p>
+    </div>
+  </footer>
+
+  <dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <p class="eyebrow">Комора</p>
+      <h2 id="helpTitle">Як це працює?</h2>
+      <button class="dialog-close" type="button" data-close aria-label="Закрити">✕</button>
+    </div>
+    <div class="dialog-body">
+      <div class="help-step">
+        <span aria-hidden="true">1</span>
+        <div>
+          <h3>Підібрати рецепт</h3>
+          <p>Введіть продукти, які вже є на кухні. Ми покажемо рецепти, що з них виходять, і підкажемо, що докупити.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <span aria-hidden="true">2</span>
+        <div>
+          <h3>Обрати страву й регіон</h3>
+          <p>Оберіть рецепт, який хочеться приготувати, та свій регіон — від нього залежать орієнтовні ціни.</p>
+        </div>
+      </div>
+      <div class="help-step">
+        <span aria-hidden="true">3</span>
+        <div>
+          <h3>Отримати список</h3>
+          <p>Наприкінці ви побачите перелік продуктів із приблизною вартістю та загальну суму.</p>
+        </div>
+      </div>
+      <p class="dialog-note">Ціни орієнтовні (грудень 2026) і можуть відрізнятися у ваших магазинах.</p>
+    </div>
+  </dialog>
+
+  <script src="js/data.js?v=18"></script>
+  <script src="js/app.js?v=32"></script>
+</body>
+</html>

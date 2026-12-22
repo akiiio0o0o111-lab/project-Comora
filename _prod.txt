@@ -1,0 +1,228 @@
+function initProducts() {
+    const form = $('#productsForm');
+    if (!form) return;
+    const rowsWrap = $('#productRows');
+    const addBtn = $('#addProduct');
+    const editBtn = $('#editProducts');
+    const errorBox = $('#formError');
+    const MAX = 8;
+
+    function clearRowError(row) {
+      const input = $('.product-input', row);
+      const error = $('.product-error', row);
+      if (input) input.removeAttribute('aria-invalid');
+      if (error) { error.hidden = true; error.textContent = ''; }
+      row.classList.remove('has-error');
+      const remove = $('.product-remove', row);
+      if (remove) remove.hidden = editBtn.getAttribute('aria-pressed') !== 'true';
+    }
+
+    function showRowError(row, rawValue) {
+      const input = $('.product-input', row);
+      const error = $('.product-error', row);
+      const suggestion = suggestProduct(rawValue);
+      if (input) input.setAttribute('aria-invalid', 'true');
+      if (error) {
+        error.innerHTML = suggestion
+          ? 'Не знайшли такий продукт. Можливо: <button type="button" class="error-suggest" data-fix="' + escapeHtml(suggestion) + '">' + escapeHtml(suggestion) + '</button>?'
+          : 'Не знайшли такий продукт. Спробуйте іншу назву (наприклад: яйця, курка, картопля).';
+        error.hidden = false;
+      }
+      row.classList.add('has-error');
+    }
+
+    function makeRow(value) {
+      const row = document.createElement('div');
+      row.className = 'product-row';
+      row.innerHTML =
+        '<label class="product-field">' +
+          '<span class="visually-hidden">Продукт</span>' +
+          '<input class="product-input" type="text" maxlength="40" placeholder="Наприклад: картопля" autocomplete="off" value="' + escapeHtml(value || '') + '">' +
+        '</label>' +
+        '<button class="product-remove" type="button" aria-label="Прибрати продукт" hidden>' +
+          '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+        '</button>' +
+        '<p class="product-error" hidden></p>';
+      return row;
+    }
+
+    function syncEditMode() {
+      const on = editBtn.getAttribute('aria-pressed') === 'true';
+      $$('.product-remove', rowsWrap).forEach((btn) => { btn.hidden = !on; });
+      editBtn.classList.toggle('is-active', on);
+    }
+
+    function addRow(value) {
+      const count = $$('.product-row', rowsWrap).length;
+      if (count >= MAX) {
+        toast('Можна додати до ' + MAX + ' продуктів.');
+        return null;
+      }
+      const row = makeRow(value);
+      rowsWrap.appendChild(row);
+      syncEditMode();
+      return row;
+    }
+
+    function ensureInitialRows() {
+      const saved = store.get('products', []);
+      const list = Array.isArray(saved) && saved.length ? saved.slice(0, MAX) : [''];
+      rowsWrap.innerHTML = '';
+      list.forEach((v) => addRow(v));
+      if (!$('.product-row', rowsWrap)) addRow('');
+    }
+
+    function buildDatalist() {
+      const dl = $('#productSuggestions');
+      if (!dl) return;
+      const names = [];
+      Object.values(PRODUCTS).forEach((p) => {
+        names.push(p.name);
+        (p.aliases || []).forEach((a) => { if (a && a.length > 2) names.push(a); });
+      });
+      const uniq = Array.from(new Set(names));
+      dl.innerHTML = uniq.map((n) => '<option value="' + escapeHtml(n) + '"></option>').join('');
+    }
+
+    addBtn.addEventListener('click', () => {
+      const row = addRow('');
+      if (row) {
+        const input = $('.product-input', row);
+        if (input) input.focus();
+      }
+    });
+
+    editBtn.addEventListener('click', () => {
+      const on = editBtn.getAttribute('aria-pressed') === 'true';
+      editBtn.setAttribute('aria-pressed', String(!on));
+      syncEditMode();
+    });
+
+    rowsWrap.addEventListener('click', (event) => {
+      const remove = event.target.closest('.product-remove');
+      if (remove) {
+        const row = remove.closest('.product-row');
+        if (!row) return;
+        if ($$('.product-row', rowsWrap).length <= 1) {
+          const input = $('.product-input', row);
+          if (input) input.value = '';
+          clearRowError(row);
+          if (input) input.focus();
+          return;
+        }
+        row.remove();
+        return;
+      }
+      const fix = event.target.closest('[data-fix]');
+      if (fix) {
+        const row = fix.closest('.product-row');
+        const input = row ? $('.product-input', row) : null;
+        if (input) {
+          input.value = fix.getAttribute('data-fix') || '';
+          clearRowError(row);
+          input.focus();
+        }
+      }
+    });
+
+    rowsWrap.addEventListener('input', (event) => {
+      const input = event.target.closest('.product-input');
+      if (!input) return;
+      const row = input.closest('.product-row');
+      if (row) clearRowError(row);
+      errorBox.hidden = true;
+    });
+
+    $$('.chip[data-suggest]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const value = chip.getAttribute('data-suggest') || chip.textContent.trim();
+        const inputs = $$('.product-input', rowsWrap);
+        const empty = inputs.find((input) => !input.value.trim());
+        if (empty) {
+          empty.value = value;
+          clearRowError(empty.closest('.product-row'));
+          empty.focus();
+          return;
+        }
+        const row = addRow(value);
+        if (row) {
+          const input = $('.product-input', row);
+          if (input) input.focus();
+        }
+      });
+    });
+
+    function validateRow(row) {
+      const input = $('.product-input', row);
+      const raw = input.value.trim();
+      if (!raw) {
+        clearRowError(row);
+        return { empty: true, value: null };
+      }
+      const found = classifyProduct(raw);
+      if (!found) {
+        showRowError(row, raw);
+        return { empty: false, value: null, invalid: raw };
+      }
+      clearRowError(row);
+      input.value = found.product.name;
+      return { empty: false, value: found.product.name, id: found.id };
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      errorBox.textContent = '';
+
+      const rows = $$('.product-row', rowsWrap);
+      const values = [];
+      const ids = new Set();
+      let hasInvalid = false;
+      let firstInvalid = null;
+
+      rows.forEach((row) => {
+        const result = validateRow(row);
+        if (result.empty) return;
+        if (!result.value) {
+          hasInvalid = true;
+          if (!firstInvalid) firstInvalid = $('.product-input', row);
+          return;
+        }
+        if (!ids.has(result.id)) {
+          ids.add(result.id);
+          values.push(result.value);
+        }
+      });
+
+      if (hasInvalid) {
+        errorBox.textContent = 'Перевірте виділені продукти — ми не змогли їх розпізнати.';
+        errorBox.hidden = false;
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (!values.length) {
+        errorBox.textContent = 'Додайте хоча б один продукт — наприклад, яйця або картопля.';
+        errorBox.hidden = false;
+        const panel = $('.panel');
+        if (panel) {
+          panel.classList.remove('shake');
+          void panel.offsetWidth;
+          panel.classList.add('shake');
+        }
+        const first = $('.product-input', rowsWrap);
+        if (first) first.focus();
+        return;
+      }
+
+      store.set('products', values);
+      window.location.href = 'recipes.html?ing=' + encodeURIComponent(values.join('|'));
+    });
+
+    buildDatalist();
+    ensureInitialRows();
+  }
+
+
+
+  
